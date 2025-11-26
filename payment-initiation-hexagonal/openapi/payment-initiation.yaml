@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: Payment Initiation - PaymentOrder API
+  version: 1.0.0
+  description: Contract for Payment Initiation aligned to BIAN PaymentOrder (simplified)
+servers:
+  - url: http://localhost:8080
+paths:
+  /payment-initiation/payment-orders:
+    post:
+      summary: Initiate a payment order
+      operationId: createPaymentOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderResponse'
+  /payment-initiation/payment-orders/{id}:
+    get:
+      summary: Get payment order
+      operationId: getPaymentOrder
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderResponse'
+        '404':
+          description: Not found
+  /payment-initiation/payment-orders/{id}/status:
+    get:
+      summary: Get payment order status
+      operationId: getPaymentOrderStatus
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderStatusResponse'
+components:
+  schemas:
+    PaymentOrderRequest:
+      type: object
+      properties:
+        instructionId:
+          type: string
+        debtorAccount:
+          type: string
+        creditorAccount:
+          type: string
+        amount:
+          type: number
+          format: double
+        currency:
+          type: string
+      required:
+        - instructionId
+        - debtorAccount
+        - creditorAccount
+        - amount
+        - currency
+    PaymentOrderResponse:
+      allOf:
+        - $ref: '#/components/schemas/PaymentOrderRequest'
+        - type: object
+          properties:
+            id:
+              type: string
+            status:
+              type: string
+    PaymentOrderStatusResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string

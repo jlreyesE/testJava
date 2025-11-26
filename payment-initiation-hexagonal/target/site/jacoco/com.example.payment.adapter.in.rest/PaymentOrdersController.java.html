@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentOrdersController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-initiation</a> &gt; <a href="index.source.html" class="el_package">com.example.payment.adapter.in.rest</a> &gt; <span class="el_source">PaymentOrdersController.java</span></div><h1>PaymentOrdersController.java</h1><pre class="source lang-java linenums">package com.example.payment.adapter.in.rest;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import generated.PaymentOrdersApi;
+import reactor.core.publisher.Mono;
+
+import com.example.payment.api.dto.PaymentOrderRequest;
+import com.example.payment.api.dto.PaymentOrderResponse;
+import com.example.payment.api.dto.PaymentOrderStatusResponse;
+import com.example.payment.adapter.in.mapper.PaymentOrderMapper;
+import com.example.payment.domain.PaymentOrder;
+import com.example.payment.port.in.PaymentOrderUseCase;
+
+@RestController
+public class PaymentOrdersController implements PaymentOrdersApi {
+
+    private final PaymentOrderUseCase useCase;
+
+<span class="fc" id="L21">    public PaymentOrdersController(PaymentOrderUseCase useCase) {</span>
+<span class="fc" id="L22">        this.useCase = useCase;</span>
+<span class="fc" id="L23">    }</span>
+
+    @Override
+    public Mono&lt;ResponseEntity&lt;PaymentOrderResponse&gt;&gt; createPaymentOrder(PaymentOrderRequest request) {
+<span class="fc" id="L27">        PaymentOrder domain = PaymentOrderMapper.toDomain(request);</span>
+<span class="fc" id="L28">        return useCase.create(domain)</span>
+<span class="fc" id="L29">                .map(saved -&gt; ResponseEntity.status(201).body(PaymentOrderMapper.toResponse(saved)));</span>
+    }
+
+    @Override
+    public Mono&lt;ResponseEntity&lt;PaymentOrderResponse&gt;&gt; getPaymentOrder(String id) {
+<span class="nc" id="L34">        return useCase.getById(id)</span>
+<span class="nc" id="L35">                .map(found -&gt; ResponseEntity.ok(PaymentOrderMapper.toResponse(found)))</span>
+<span class="nc" id="L36">                .switchIfEmpty(Mono.just(ResponseEntity.notFound().build()));</span>
+    }
+
+    @Override
+    public Mono&lt;ResponseEntity&lt;PaymentOrderStatusResponse&gt;&gt; getPaymentOrderStatus(String id) {
+<span class="fc" id="L41">        return useCase.getById(id)</span>
+<span class="fc" id="L42">                .map(found -&gt; {</span>
+<span class="nc" id="L43">                    PaymentOrderStatusResponse r = new PaymentOrderStatusResponse();</span>
+<span class="nc" id="L44">                    r.setId(found.getId());</span>
+<span class="nc" id="L45">                    r.setStatus(found.getStatus().name());</span>
+<span class="nc" id="L46">                    return ResponseEntity.ok(r);</span>
+                })
+<span class="fc" id="L48">                .switchIfEmpty(Mono.just(ResponseEntity.notFound().build()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

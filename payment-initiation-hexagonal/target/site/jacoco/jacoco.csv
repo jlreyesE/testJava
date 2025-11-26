@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+payment-initiation,com.example.payment.adapter.in.rest,PaymentOrdersController,31,33,0,0,7,9,3,4,3,4
+payment-initiation,com.example.payment.config,RouterConfig,0,3,0,0,0,1,0,1,0,1
+payment-initiation,com.example.payment.adapter.out,InMemoryPaymentOrderRepository,2,32,1,1,0,7,1,3,0,3
+payment-initiation,com.example.payment.api.dto,PaymentOrderRequest,0,38,0,0,0,11,0,11,0,11
+payment-initiation,com.example.payment.api.dto,PaymentOrderResponse,0,17,0,0,0,5,0,5,0,5
+payment-initiation,com.example.payment.api.dto,PaymentOrderStatusResponse,17,0,0,0,5,0,5,0,5,0
+payment-initiation,com.example.payment,PaymentInitiationApplication,5,3,0,0,2,1,1,1,1,1
+payment-initiation,com.example.payment.domain,PaymentOrder.PaymentStatus,0,44,0,0,0,1,0,1,0,1
+payment-initiation,com.example.payment.domain,PaymentOrder,82,55,10,0,15,16,8,15,3,15
+payment-initiation,com.example.payment.adapter.in.mapper,PaymentOrderMapper,5,66,1,1,1,16,2,2,1,2
+payment-initiation,com.example.payment.application,PaymentOrderService,4,26,3,1,0,8,2,3,0,3

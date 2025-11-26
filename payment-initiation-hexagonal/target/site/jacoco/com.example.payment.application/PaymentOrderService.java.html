@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentOrderService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-initiation</a> &gt; <a href="index.source.html" class="el_package">com.example.payment.application</a> &gt; <span class="el_source">PaymentOrderService.java</span></div><h1>PaymentOrderService.java</h1><pre class="source lang-java linenums">package com.example.payment.application;
+
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import com.example.payment.domain.PaymentOrder;
+import com.example.payment.port.in.PaymentOrderUseCase;
+import com.example.payment.port.out.PaymentOrderRepository;
+
+import reactor.core.publisher.Mono;
+
+@Service
+public class PaymentOrderService implements PaymentOrderUseCase {
+
+    private final PaymentOrderRepository repository;
+
+<span class="fc" id="L18">    public PaymentOrderService(PaymentOrderRepository repository) {</span>
+<span class="fc" id="L19">        this.repository = repository;</span>
+<span class="fc" id="L20">    }</span>
+
+    @Override
+    public Mono&lt;PaymentOrder&gt; create(PaymentOrder paymentOrder) {
+<span class="pc bpc" id="L24" title="3 of 4 branches missed.">        if (paymentOrder.getId() == null || paymentOrder.getId().isEmpty()) {</span>
+<span class="fc" id="L25">            paymentOrder.setId(UUID.randomUUID().toString());</span>
+        }
+<span class="fc" id="L27">        paymentOrder.setStatus(PaymentOrder.PaymentStatus.PROCESSING);</span>
+<span class="fc" id="L28">        return repository.save(paymentOrder);</span>
+    }
+
+    @Override
+    public Mono&lt;PaymentOrder&gt; getById(String id) {
+<span class="fc" id="L33">        return repository.findById(id);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
